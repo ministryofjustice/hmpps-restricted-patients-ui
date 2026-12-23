@@ -3,38 +3,41 @@ import 'reflect-metadata'
 import { AuthenticationClient } from '@ministryofjustice/hmpps-auth-clients'
 import RestrictedPatientSearchService from './restrictedPatientSearchService'
 import PrisonerSearchClient from '../data/prisonerSearchClient'
-import PrisonApiClient from '../data/prisonApiClient'
+import PrisonRegisterApiClient from '../data/prisonRegisterApiClient'
 
-import { Agency } from '../@types/prison-api/prisonApiTypes'
+import { Agency } from '../@types/prison-register/prisonRegisterApiTypes'
 import { RestrictedPatientSearchResult } from '../@types/prisoner-search/prisonerSearchTypes'
 import { PrisonUser } from '../interfaces/hmppsUser'
 
 jest.mock('../data/prisonerSearchClient')
-jest.mock('../data/prisonApiClient')
+jest.mock('../data/prisonRegisterApiClient')
 
 const user = {
+  username: 'user1',
   token: 'token-1',
 } as PrisonUser
 
-const prisonApiClient = new PrisonApiClient({} as AuthenticationClient) as jest.Mocked<PrisonApiClient>
+const prisonRegisterApiClient = new PrisonRegisterApiClient(
+  {} as AuthenticationClient,
+) as jest.Mocked<PrisonRegisterApiClient>
 const prisonerSearchClient = new PrisonerSearchClient({} as AuthenticationClient) as jest.Mocked<PrisonerSearchClient>
 
 describe('restrictedPatientSearchService', () => {
   let service: RestrictedPatientSearchService
 
   beforeEach(() => {
-    service = new RestrictedPatientSearchService(prisonApiClient, prisonerSearchClient)
-    prisonApiClient.getAgenciesByType.mockResolvedValue([
+    service = new RestrictedPatientSearchService(prisonRegisterApiClient, prisonerSearchClient)
+    prisonRegisterApiClient.getAgenciesByType.mockResolvedValue([
       {
         agencyId: 'MDI',
         description: 'Moorland',
-        agencyType: 'INST',
+        agencyType: 'PRISON',
         active: true,
       } as Agency,
       {
         agencyId: 'LEI',
         description: 'Leeds',
-        agencyType: 'INST',
+        agencyType: 'PRISON',
         active: true,
       } as Agency,
     ])

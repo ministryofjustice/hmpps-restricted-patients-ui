@@ -3,7 +3,6 @@ import { ApiConfig, AuthOptions, AuthenticationClient, RestClient } from '@minis
 
 import config from '../config'
 import logger from '../../logger'
-import { Agency } from '../@types/prison-api/prisonApiTypes'
 
 export default class PrisonApiClient extends RestClient {
   constructor(authenticationClient: AuthenticationClient) {
@@ -24,23 +23,5 @@ export default class PrisonApiClient extends RestClient {
       },
       authOptions,
     ) as Promise<Readable>
-  }
-
-  getAgenciesByType(type: string, authOptions: AuthOptions, active = true): Promise<Agency[]> {
-    return this.get<Agency[]>(
-      {
-        path: `/api/agencies/type/${type}?active=${active}`,
-      },
-      authOptions,
-    )
-  }
-
-  getAgencyDetails(id: string, authOptions: AuthOptions): Promise<Agency> {
-    return this.get<Agency>(
-      {
-        path: `/api/agencies/${id}`,
-      },
-      authOptions,
-    )
   }
 }

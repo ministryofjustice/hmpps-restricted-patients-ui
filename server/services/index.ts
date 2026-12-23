@@ -12,8 +12,14 @@ import AgencySearchService from './agencySearchService'
 import MigratePrisonerService from './migratePrisonerService'
 
 export const services = () => {
-  const { applicationInfo, manageUsersApiClient, prisonApiClient, prisonerSearchClient, restrictedPatientApiClient } =
-    dataAccess()
+  const {
+    applicationInfo,
+    manageUsersApiClient,
+    prisonApiClient,
+    prisonRegisterApiClient,
+    prisonerSearchClient,
+    restrictedPatientApiClient,
+  } = dataAccess()
 
   return {
     applicationInfo,
@@ -21,12 +27,12 @@ export const services = () => {
     userService: new UserService(manageUsersApiClient),
     prisonerSearchService: new PrisonerSearchService(prisonApiClient, prisonerSearchClient),
     movePrisonerService: new MovePrisonerService(restrictedPatientApiClient),
-    restrictedPatientSearchService: new RestrictedPatientSearchService(prisonApiClient, prisonerSearchClient),
+    restrictedPatientSearchService: new RestrictedPatientSearchService(prisonRegisterApiClient, prisonerSearchClient),
     removeRestrictedPatientService: new RemoveRestrictedPatientService(
       prisonerSearchClient,
       restrictedPatientApiClient,
     ),
-    agencySearchService: new AgencySearchService(prisonApiClient),
+    agencySearchService: new AgencySearchService(prisonRegisterApiClient),
     migratePrisonerService: new MigratePrisonerService(restrictedPatientApiClient),
   }
 }

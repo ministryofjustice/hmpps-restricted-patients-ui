@@ -5,13 +5,13 @@ import RestrictedPatientSearchService, {
   RestrictedPatientSearchSummary,
 } from '../../services/restrictedPatientSearchService'
 import { appWithAllRoutes, mockJwtDecode } from '../testutils/appSetup'
-import PrisonApiClient from '../../data/prisonApiClient'
+import PrisonRegisterApiClient from '../../data/prisonRegisterApiClient'
 import PrisonerSearchClient from '../../data/prisonerSearchClient'
 
 jest.mock('../../services/restrictedPatientSearchService')
 
 const restrictedPatientSearchService = new RestrictedPatientSearchService(
-  {} as PrisonApiClient,
+  {} as PrisonRegisterApiClient,
   {} as PrisonerSearchClient,
 ) as jest.Mocked<RestrictedPatientSearchService>
 

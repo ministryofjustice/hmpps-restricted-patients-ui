@@ -1,7 +1,7 @@
 import { Request, Response } from 'express'
 import PrisonerSearchService, { PrisonerResultSummary } from '../../services/prisonerSearchService'
 import AgencySearchService from '../../services/agencySearchService'
-import { Agency } from '../../@types/prison-api/prisonApiTypes'
+import { Agency } from '../../@types/prison-register/prisonRegisterApiTypes'
 
 export default class ChangePrisonCompletedRoutes {
   constructor(

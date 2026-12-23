@@ -4,7 +4,7 @@ import auditAction from '../../utils/auditAction'
 import PrisonerSearchService, { PrisonerResultSummary } from '../../services/prisonerSearchService'
 import AgencySearchService from '../../services/agencySearchService'
 import MovePrisonerService from '../../services/movePrisonerService'
-import { Agency } from '../../@types/prison-api/prisonApiTypes'
+import { Agency } from '../../@types/prison-register/prisonRegisterApiTypes'
 
 export default class ChangePrisonConfirmationRoutes {
   constructor(

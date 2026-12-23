@@ -1,13 +1,11 @@
-import { asUser } from '@ministryofjustice/hmpps-rest-client'
-
 import { convertToTitleCase } from '../utils/utils'
 
-import PrisonApiClient from '../data/prisonApiClient'
+import PrisonRegisterApiClient from '../data/prisonRegisterApiClient'
 import PrisonerSearchClient, {
   RestrictedPatientSearchByName,
   RestrictedPatientSearchByPrisonerNumber,
 } from '../data/prisonerSearchClient'
-import { Agency } from '../@types/prison-api/prisonApiTypes'
+import { Agency } from '../@types/prison-register/prisonRegisterApiTypes'
 import { RestrictedPatientSearchResult } from '../@types/prisoner-search/prisonerSearchTypes'
 import { PrisonUser } from '../interfaces/hmppsUser'
 
@@ -33,7 +31,7 @@ export interface RestrictedPatientSearchCriteria {
 
 export default class RestrictedPatientSearchService {
   constructor(
-    private readonly prisonApiClient: PrisonApiClient,
+    private readonly prisonRegisterApiClient: PrisonRegisterApiClient,
     private readonly prisonerSearchClient: PrisonerSearchClient,
   ) {}
 
@@ -49,7 +47,7 @@ export default class RestrictedPatientSearchService {
 
     const [results, prisons]: [RestrictedPatientSearchResult[] | undefined, Agency[]] = await Promise.all([
       this.prisonerSearchClient.restrictedPatientSearch(searchRequest, user.token),
-      this.prisonApiClient.getAgenciesByType('INST', asUser(user.token)),
+      this.prisonRegisterApiClient.getAgenciesByType('PRISON', user.username),
     ])
 
     const prisonMap = new Map(prisons.map(i => [i.agencyId, i.description]))

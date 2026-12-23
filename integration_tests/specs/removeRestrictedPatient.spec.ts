@@ -3,7 +3,7 @@ import manageUsersApi from '../mockApis/manageUsersApi'
 import frontendComponents from '../mockApis/frontendComponents'
 import { login } from '../testUtils'
 import search from '../mockApis/search'
-import prisonApi from '../mockApis/prisonApi'
+import prisonRegisterApi from '../mockApis/prisonRegisterApi'
 import HomePage from '../pages/homePage'
 import restrictedPatientApi from '../mockApis/restrictedPatientApi'
 import RemoveRestrictedPatientSearchPage from '../pages/removeRestrictedPatient/removeRestrictedPatientSearchPage'
@@ -37,22 +37,21 @@ test.describe('Remove restricted patient', () => {
         ],
       },
     })
-    // @ts-expect-error not bothered since stubbing in a test
-    await prisonApi.stubGetAgenciesByType({
-      type: 'INST',
+    await prisonRegisterApi.stubGetAgenciesByType({
+      type: 'PRISON',
       response: [
         {
           agencyId: 'MDI',
           description: 'Moorland',
           longDescription: 'HMP Moorland',
-          agencyType: 'INST',
+          agencyType: 'PRISON',
           active: true,
         },
         {
           agencyId: 'DNI',
           description: 'Doncaster',
           longDescription: 'HMP Doncaster',
-          agencyType: 'INST',
+          agencyType: 'PRISON',
           active: true,
         },
       ],

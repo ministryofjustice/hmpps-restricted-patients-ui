@@ -13,42 +13,6 @@ const stubPing = (httpStatus = 200) =>
     },
   })
 
-const stubGetAgenciesByType = ({
-  type,
-  response = [],
-  active = true,
-}: {
-  type: string
-  response: Array<object>
-  active: boolean
-}) =>
-  stubFor({
-    request: {
-      method: 'GET',
-      url: `/prisonApi/api/agencies/type/${type}?active=${active}`,
-    },
-    response: {
-      status: 200,
-      headers: { 'Content-Type': 'application/json;charset=UTF-8' },
-      jsonBody: response,
-    },
-  })
-
-const stubGetAgencyDetails = ({ id, response = {} }: { id: string; response: object }) =>
-  stubFor({
-    request: {
-      method: 'GET',
-      url: `/prisonApi/api/agencies/${id}`,
-    },
-    response: {
-      status: 200,
-      headers: { 'Content-Type': 'application/json;charset=UTF-8' },
-      jsonBody: response,
-    },
-  })
-
 export default {
   stubPing,
-  stubGetAgenciesByType,
-  stubGetAgencyDetails,
 }

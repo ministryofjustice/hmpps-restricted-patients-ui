@@ -3,8 +3,9 @@ import request from 'supertest'
 import { appWithAllRoutes, mockJwtDecode } from '../testutils/appSetup'
 import PrisonerSearchService, { PrisonerResultSummary } from '../../services/prisonerSearchService'
 import AgencySearchService from '../../services/agencySearchService'
-import { Agency } from '../../@types/prison-api/prisonApiTypes'
+import { Agency } from '../../@types/prison-register/prisonRegisterApiTypes'
 import PrisonApiClient from '../../data/prisonApiClient'
+import PrisonRegisterApiClient from '../../data/prisonRegisterApiClient'
 import PrisonerSearchClient from '../../data/prisonerSearchClient'
 
 jest.mock('../../services/prisonerSearchService')
@@ -14,7 +15,7 @@ const prisonerSearchService = new PrisonerSearchService(
   {} as PrisonApiClient,
   {} as PrisonerSearchClient,
 ) as jest.Mocked<PrisonerSearchService>
-const agencySearchService = new AgencySearchService({} as PrisonApiClient) as jest.Mocked<AgencySearchService>
+const agencySearchService = new AgencySearchService({} as PrisonRegisterApiClient) as jest.Mocked<AgencySearchService>
 
 let app: Express
 

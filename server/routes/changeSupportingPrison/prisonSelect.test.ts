@@ -5,18 +5,18 @@ import RestrictedPatientSearchService, {
   RestrictedPatientSearchSummary,
 } from '../../services/restrictedPatientSearchService'
 import AgencySearchService from '../../services/agencySearchService'
-import { Agency } from '../../@types/prison-api/prisonApiTypes'
+import { Agency } from '../../@types/prison-register/prisonRegisterApiTypes'
 import PrisonerSearchClient from '../../data/prisonerSearchClient'
-import PrisonApiClient from '../../data/prisonApiClient'
+import PrisonRegisterApiClient from '../../data/prisonRegisterApiClient'
 
 jest.mock('../../services/restrictedPatientSearchService')
 jest.mock('../../services/agencySearchService')
 
 const restrictedPatientSearchService = new RestrictedPatientSearchService(
-  {} as PrisonApiClient,
+  {} as PrisonRegisterApiClient,
   {} as PrisonerSearchClient,
 ) as jest.Mocked<RestrictedPatientSearchService>
-const agencySearchService = new AgencySearchService({} as PrisonApiClient) as jest.Mocked<AgencySearchService>
+const agencySearchService = new AgencySearchService({} as PrisonRegisterApiClient) as jest.Mocked<AgencySearchService>
 
 let app: Express
 
@@ -31,7 +31,7 @@ beforeEach(() => {
     {
       agencyId: 'MDI',
       description: 'Moorland',
-      agencyType: 'INST',
+      agencyType: 'PRISON',
       active: true,
     } as Agency,
   ])

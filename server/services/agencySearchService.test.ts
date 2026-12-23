@@ -1,13 +1,15 @@
 import { AuthenticationClient } from '@ministryofjustice/hmpps-auth-clients'
 import AgencySearchService from './agencySearchService'
-import PrisonApiClient from '../data/prisonApiClient'
+import PrisonRegisterApiClient from '../data/prisonRegisterApiClient'
 
-import { Agency } from '../@types/prison-api/prisonApiTypes'
+import { Agency, AgencyType } from '../@types/prison-register/prisonRegisterApiTypes'
 import { PrisonUser } from '../interfaces/hmppsUser'
 
-jest.mock('../data/prisonApiClient')
+jest.mock('../data/prisonRegisterApiClient')
 
-const prisonApiClient = new PrisonApiClient({} as AuthenticationClient) as jest.Mocked<PrisonApiClient>
+const prisonRegisterApiClient = new PrisonRegisterApiClient(
+  {} as AuthenticationClient,
+) as jest.Mocked<PrisonRegisterApiClient>
 
 const user = {
   username: 'user1',
@@ -18,7 +20,7 @@ describe('agencySearchService', () => {
   let service: AgencySearchService
 
   beforeEach(() => {
-    service = new AgencySearchService(prisonApiClient)
+    service = new AgencySearchService(prisonRegisterApiClient)
   })
 
   afterEach(() => {
@@ -27,47 +29,33 @@ describe('agencySearchService', () => {
 
   describe('getHospitals', () => {
     beforeEach(() => {
-      prisonApiClient.getAgenciesByType
-        .mockResolvedValue([
-          {
-            agencyId: 'SHEFF',
-            description: 'Sheffield Hospital',
-            agencyType: 'HOSPITAL',
-            active: true,
-          } as Agency,
-          {
-            agencyId: 'BURNLY',
-            description: 'Burnley Hospital',
-            agencyType: 'HOSPITAL',
-            active: false,
-          } as Agency,
-        ])
-        .mockResolvedValueOnce([
+      // unsorted when the two lists are joined, so the test shows that they are sorted by name
+      const agencies: Partial<Record<AgencyType, Agency[]>> = {
+        HOSPITAL: [
+          { agencyId: 'SHEFF', description: 'Sheffield Hospital', agencyType: 'HOSPITAL', active: true } as Agency,
+        ],
+        SECURE_HOSPITAL: [
           {
             agencyId: 'ROTH',
             description: 'Rotherham Hospital',
-            agencyType: 'HSHOSP',
+            agencyType: 'SECURE_HOSPITAL',
             active: true,
           } as Agency,
-        ])
+        ],
+      }
+      prisonRegisterApiClient.getAgenciesByType.mockImplementation(async type => agencies[type] ?? [])
     })
 
     it('makes the correct calls and returns the hospitals', async () => {
       const results = await service.getHospitals(user)
 
-      expect(prisonApiClient.getAgenciesByType).toHaveBeenCalledWith('HOSPITAL', {
-        tokenType: 'USER_TOKEN',
-        user: { token: 'token-1' },
-      })
-      expect(prisonApiClient.getAgenciesByType).toHaveBeenCalledWith('HSHOSP', {
-        tokenType: 'USER_TOKEN',
-        user: { token: 'token-1' },
-      })
+      expect(prisonRegisterApiClient.getAgenciesByType).toHaveBeenCalledWith('HOSPITAL', 'user1')
+      expect(prisonRegisterApiClient.getAgenciesByType).toHaveBeenCalledWith('SECURE_HOSPITAL', 'user1')
       expect(results).toStrictEqual([
         {
           active: true,
           agencyId: 'ROTH',
-          agencyType: 'HSHOSP',
+          agencyType: 'SECURE_HOSPITAL',
           description: 'Rotherham Hospital',
         },
         {
@@ -82,18 +70,18 @@ describe('agencySearchService', () => {
 
   describe('getPrisons', () => {
     beforeEach(() => {
-      prisonApiClient.getAgenciesByType.mockResolvedValue([
+      prisonRegisterApiClient.getAgenciesByType.mockResolvedValue([
         {
           agencyId: 'MDI',
           description: 'Moorland',
-          agencyType: 'INST',
+          agencyType: 'PRISON',
           active: true,
         } as Agency,
         {
           agencyId: 'DNI',
           description: 'Doncaster',
-          agencyType: 'INST',
-          active: false,
+          agencyType: 'PRISON',
+          active: true,
         } as Agency,
       ])
     })
@@ -101,15 +89,18 @@ describe('agencySearchService', () => {
     it('makes the correct calls and returns the prisons', async () => {
       const results = await service.getPrisons(user)
 
-      expect(prisonApiClient.getAgenciesByType).toHaveBeenCalledWith('INST', {
-        tokenType: 'USER_TOKEN',
-        user: { token: 'token-1' },
-      })
+      expect(prisonRegisterApiClient.getAgenciesByType).toHaveBeenCalledWith('PRISON', 'user1')
       expect(results).toStrictEqual([
         {
           active: true,
+          agencyId: 'DNI',
+          agencyType: 'PRISON',
+          description: 'Doncaster',
+        },
+        {
+          active: true,
           agencyId: 'MDI',
-          agencyType: 'INST',
+          agencyType: 'PRISON',
           description: 'Moorland',
         },
       ])
@@ -118,7 +109,7 @@ describe('agencySearchService', () => {
 
   describe('getAgency', () => {
     beforeEach(() => {
-      prisonApiClient.getAgencyDetails.mockResolvedValue({
+      prisonRegisterApiClient.getAgency.mockResolvedValue({
         agencyId: 'SHEFF',
         description: 'Sheffield Hospital',
         agencyType: 'HOSPITAL',
@@ -129,10 +120,7 @@ describe('agencySearchService', () => {
     it('makes the correct calls and returns the hospital details', async () => {
       const results = await service.getAgency('SHEFF', user)
 
-      expect(prisonApiClient.getAgencyDetails).toHaveBeenCalledWith('SHEFF', {
-        tokenType: 'USER_TOKEN',
-        user: { token: 'token-1' },
-      })
+      expect(prisonRegisterApiClient.getAgency).toHaveBeenCalledWith('SHEFF', 'user1')
       expect(results).toStrictEqual({
         active: true,
         agencyId: 'SHEFF',

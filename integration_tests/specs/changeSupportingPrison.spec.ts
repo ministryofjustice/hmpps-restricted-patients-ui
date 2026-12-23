@@ -3,7 +3,7 @@ import manageUsersApi from '../mockApis/manageUsersApi'
 import frontendComponents from '../mockApis/frontendComponents'
 import { login } from '../testUtils'
 import search from '../mockApis/search'
-import prisonApi from '../mockApis/prisonApi'
+import prisonRegisterApi from '../mockApis/prisonRegisterApi'
 import HomePage from '../pages/homePage'
 import restrictedPatientApi from '../mockApis/restrictedPatientApi'
 import PatientSearchPage from '../pages/changeSupportingPrison/patientSearchPage'
@@ -38,26 +38,25 @@ test.describe('Change supporting prison', () => {
         ],
       },
     })
-    // @ts-expect-error not bothered since stubbing in a test
-    await prisonApi.stubGetAgenciesByType({
-      type: 'INST',
+    await prisonRegisterApi.stubGetAgenciesByType({
+      type: 'PRISON',
       response: [
         {
           agencyId: 'MDI',
           description: 'HMP Moorland',
           longDescription: 'Moorland (HMP)',
-          agencyType: 'INST',
+          agencyType: 'PRISON',
           active: true,
         },
       ],
     })
-    await prisonApi.stubGetAgencyDetails({
+    await prisonRegisterApi.stubGetAgency({
       id: 'MDI',
       response: {
         agencyId: 'MDI',
         description: 'HMP Moorland',
         longDescription: 'Moorland (HMP)',
-        agencyType: 'INST',
+        agencyType: 'PRISON',
         active: true,
       },
     })
