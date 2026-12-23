@@ -63,14 +63,15 @@ test.describe('Move prisoner', () => {
         },
       },
     })
-    await prisonApi.stubGetPrisonerDetails({
+    await search.stubGetPrisonerDetails({
       prisonerNumber: 'A1234AA',
       response: {
-        offenderNo: 'A1234AA',
+        prisonerNumber: 'A1234AA',
         firstName: 'JOHN',
         lastName: 'SMITH',
-        assignedLivingUnit: { description: '1-2-015' },
-        categoryCode: 'C',
+        prisonId: 'MDI',
+        cellLocation: '1-2-015',
+        category: 'C',
         alerts: [
           { active: true, alertType: 'T', alertCode: 'TCPA' },
           { active: true, alertType: 'X', alertCode: 'XCU' },

@@ -3,7 +3,7 @@ import { ApiConfig, AuthOptions, AuthenticationClient, RestClient } from '@minis
 
 import config from '../config'
 import logger from '../../logger'
-import { Agency, PrisonerResult } from '../@types/prison-api/prisonApiTypes'
+import { Agency } from '../@types/prison-api/prisonApiTypes'
 
 export default class PrisonApiClient extends RestClient {
   constructor(authenticationClient: AuthenticationClient) {
@@ -39,15 +39,6 @@ export default class PrisonApiClient extends RestClient {
     return this.get<Agency>(
       {
         path: `/api/agencies/${id}`,
-      },
-      authOptions,
-    )
-  }
-
-  async getPrisonerDetails(prisonerNumber: string, authOptions: AuthOptions): Promise<PrisonerResult> {
-    return this.get<PrisonerResult>(
-      {
-        path: `/api/offenders/${prisonerNumber}`,
       },
       authOptions,
     )

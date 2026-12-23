@@ -1,9 +1,11 @@
 import { ApiConfig, asSystem, asUser, RestClient } from '@ministryofjustice/hmpps-rest-client'
 import { AuthenticationClient } from '@ministryofjustice/hmpps-auth-clients'
+import { NotFound } from 'http-errors'
 
 import config from '../config'
 import logger from '../../logger'
 import {
+  PrisonerDetails,
   PrisonerSearchResult,
   RestrictedPatientSearchResult,
   RestrictedPatientSearchResults,
@@ -33,6 +35,18 @@ export interface RestrictedPatientSearchByName {
 
 export type RestrictedPatientSearchRequest = RestrictedPatientSearchByPrisonerNumber | RestrictedPatientSearchByName
 
+// typed so that a field added to PrisonerDetails but not requested here fails to compile
+const prisonerDetailsFields: Record<keyof PrisonerDetails, true> = {
+  prisonerNumber: true,
+  firstName: true,
+  lastName: true,
+  prisonId: true,
+  cellLocation: true,
+  locationDescription: true,
+  category: true,
+  alerts: true,
+}
+
 type PrisonerSearchRequest = PrisonerSearchByPrisonerNumber | PrisonerSearchByName
 
 export default class PrisonerSearchClient extends RestClient {
@@ -52,6 +66,20 @@ export default class PrisonerSearchClient extends RestClient {
       },
       asSystem(username),
     )
+  }
+
+  async getPrisonerDetails(prisonerNumber: string, username: string): Promise<PrisonerDetails> {
+    const [prisoner] = await this.post<PrisonerDetails[]>(
+      {
+        path: `/prisoner-search/prisoner-numbers`,
+        query: { responseFields: Object.keys(prisonerDetailsFields).join(',') },
+        data: { prisonerNumbers: [prisonerNumber] },
+      },
+      asSystem(username),
+    )
+
+    if (!prisoner) throw new NotFound(`Prisoner ${prisonerNumber} not found`)
+    return prisoner
   }
 
   async restrictedPatientSearch(

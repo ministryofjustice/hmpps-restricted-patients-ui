@@ -22,7 +22,10 @@ export const services = () => {
     prisonerSearchService: new PrisonerSearchService(prisonApiClient, prisonerSearchClient),
     movePrisonerService: new MovePrisonerService(restrictedPatientApiClient),
     restrictedPatientSearchService: new RestrictedPatientSearchService(prisonApiClient, prisonerSearchClient),
-    removeRestrictedPatientService: new RemoveRestrictedPatientService(prisonApiClient, restrictedPatientApiClient),
+    removeRestrictedPatientService: new RemoveRestrictedPatientService(
+      prisonerSearchClient,
+      restrictedPatientApiClient,
+    ),
     agencySearchService: new AgencySearchService(prisonApiClient),
     migratePrisonerService: new MigratePrisonerService(restrictedPatientApiClient),
   }

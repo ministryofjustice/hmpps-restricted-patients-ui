@@ -69,14 +69,14 @@ test.describe('Change supporting prison', () => {
         },
       },
     })
-    await prisonApi.stubGetPrisonerDetails({
+    await search.stubGetPrisonerDetails({
       prisonerNumber: 'A1234AA',
       response: {
-        offenderNo: 'A1234AA',
+        prisonerNumber: 'A1234AA',
         firstName: 'JOHN',
         lastName: 'SMITH',
         locationDescription: 'Bartholemew Court',
-        categoryCode: 'C',
+        category: 'C',
         alerts: [
           { active: true, alertType: 'T', alertCode: 'TCPA' },
           { active: true, alertType: 'X', alertCode: 'XCU' },

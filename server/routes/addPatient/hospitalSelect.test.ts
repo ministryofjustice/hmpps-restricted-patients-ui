@@ -39,6 +39,7 @@ beforeEach(() => {
       { alertType: 'T', alertCode: 'TCPA' },
       { alertType: 'X', alertCode: 'XCU' },
     ],
+    category: 'A',
     displayName: 'Smith, John',
     formattedAlerts: [
       {
@@ -69,6 +70,7 @@ describe('GET /select-hospital', () => {
         expect(res.text).toContain('Smith, John')
         expect(res.text).toContain('Outside - released from Doncaster')
         expect(res.text).toContain('Controlled unlock')
+        expect(res.text).toContain('CAT A')
       })
   })
 

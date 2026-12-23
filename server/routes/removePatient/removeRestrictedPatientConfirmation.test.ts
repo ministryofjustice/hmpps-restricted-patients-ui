@@ -2,13 +2,13 @@ import { Express } from 'express'
 import request from 'supertest'
 import RemoveRestrictedPatientService, { RestrictedPatientDetails } from '../../services/removeRestrictedPatientService'
 import { appWithAllRoutes, mockJwtDecode } from '../testutils/appSetup'
-import PrisonApiClient from '../../data/prisonApiClient'
+import PrisonerSearchClient from '../../data/prisonerSearchClient'
 import RestrictedPatientApiClient from '../../data/restrictedPatientApiClient'
 
 jest.mock('../../services/removeRestrictedPatientService')
 
 const removeRestrictedPatientService = new RemoveRestrictedPatientService(
-  {} as PrisonApiClient,
+  {} as PrisonerSearchClient,
   {} as RestrictedPatientApiClient,
 ) as jest.Mocked<RemoveRestrictedPatientService>
 

@@ -57,14 +57,15 @@ test.describe('Remove restricted patient', () => {
         },
       ],
     })
-    await prisonApi.stubGetPrisonerDetails({
+    await search.stubGetPrisonerDetails({
       prisonerNumber: 'A1234AA',
       response: {
-        offenderNo: 'A1234AA',
+        prisonerNumber: 'A1234AA',
         firstName: 'JOHN',
         lastName: 'SMITH',
-        assignedLivingUnit: { description: '1-2-015' },
-        categoryCode: 'C',
+        prisonId: 'MDI',
+        cellLocation: '1-2-015',
+        category: 'C',
         alerts: [
           { alertType: 'T', alertCode: 'TCPA' },
           { alertType: 'X', alertCode: 'XCU' },

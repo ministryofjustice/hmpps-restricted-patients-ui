@@ -6,8 +6,7 @@ import PrisonerSearchService, { PrisonerSearchSummary } from './prisonerSearchSe
 import PrisonerSearchClient from '../data/prisonerSearchClient'
 import PrisonApiClient from '../data/prisonApiClient'
 
-import { PrisonerResult } from '../@types/prison-api/prisonApiTypes'
-import { PrisonerSearchResult } from '../@types/prisoner-search/prisonerSearchTypes'
+import { PrisonerDetails, PrisonerSearchResult } from '../@types/prisoner-search/prisonerSearchTypes'
 import { PrisonUser } from '../interfaces/hmppsUser'
 
 jest.mock('../data/prisonerSearchClient')
@@ -160,18 +159,19 @@ describe('prisonerSearchService', () => {
 
   describe('getPrisonerDetails', () => {
     it('returns correctly formatted prisoner details', async () => {
-      prisonApiClient.getPrisonerDetails.mockResolvedValue({
-        offenderNo: 'A1234AA',
+      prisonerSearchClient.getPrisonerDetails.mockResolvedValue({
+        prisonerNumber: 'A1234AA',
         firstName: 'JOHN',
         lastName: 'SMITH',
-        assignedLivingUnit: { description: '1-2-015' },
-        categoryCode: 'C',
+        prisonId: 'MDI',
+        cellLocation: '1-2-015',
+        category: 'C',
         alerts: [
           { active: true, expired: false, alertType: 'T', alertCode: 'TCPA' },
           { active: true, expired: false, alertType: 'X', alertCode: 'XCU' },
           { active: true, expired: true, alertType: 'X', alertCode: 'XGANG' },
         ],
-      } as PrisonerResult)
+      } as PrisonerDetails)
 
       const result = await service.getPrisonerDetails('A1234AA', {
         username: 'user1',
@@ -184,8 +184,9 @@ describe('prisonerSearchService', () => {
           { active: true, expired: false, alertType: 'X', alertCode: 'XCU' },
           { active: true, expired: true, alertType: 'X', alertCode: 'XGANG' },
         ],
-        assignedLivingUnit: { description: '1-2-015' },
-        categoryCode: 'C',
+        prisonId: 'MDI',
+        cellLocation: '1-2-015',
+        category: 'C',
         displayName: 'Smith, John',
         firstName: 'JOHN',
         formattedAlerts: [
@@ -198,13 +199,9 @@ describe('prisonerSearchService', () => {
         ],
         friendlyName: 'John Smith',
         lastName: 'SMITH',
-        offenderNo: 'A1234AA',
         prisonerNumber: 'A1234AA',
       })
-      expect(prisonApiClient.getPrisonerDetails).toHaveBeenCalledWith('A1234AA', {
-        tokenType: 'SYSTEM_TOKEN',
-        user: { username: 'user1' },
-      })
+      expect(prisonerSearchClient.getPrisonerDetails).toHaveBeenCalledWith('A1234AA', 'user1')
     })
   })
 })

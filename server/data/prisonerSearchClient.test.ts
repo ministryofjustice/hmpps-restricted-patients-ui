@@ -71,6 +71,28 @@ describe('prisonerSearchClient', () => {
     expect(nock.isDone()).toBe(true)
   })
 
+  describe('getPrisonerDetails', () => {
+    const path =
+      '/prisoner-search/prisoner-numbers?responseFields=prisonerNumber%2CfirstName%2ClastName%2CprisonId%2CcellLocation%2ClocationDescription%2Ccategory%2Calerts'
+
+    it('returns the prisoner', async () => {
+      const prisoner = { prisonerNumber: 'A1234AA', firstName: 'JOHN', lastName: 'SMITH', prisonId: 'MDI' }
+      fakePrisonerSearchApi
+        .post(path, { prisonerNumbers: ['A1234AA'] })
+        .matchHeader('authorization', 'Bearer test-system-token')
+        .reply(200, [prisoner])
+
+      expect(await client.getPrisonerDetails('A1234AA', 'user1')).toEqual(prisoner)
+      expect(mockAuthenticationClient.getToken).toHaveBeenCalledWith('user1')
+    })
+
+    it('throws not found when there is no such prisoner', async () => {
+      fakePrisonerSearchApi.post(path, { prisonerNumbers: ['A1234AA'] }).reply(200, [])
+
+      await expect(client.getPrisonerDetails('A1234AA', 'user1')).rejects.toMatchObject({ status: 404 })
+    })
+  })
+
   it('parses response correctly', async () => {
     const response = [
       {

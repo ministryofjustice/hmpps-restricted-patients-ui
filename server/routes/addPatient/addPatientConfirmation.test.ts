@@ -38,10 +38,8 @@ beforeEach(() => {
     active: true,
   } as Agency)
   prisonerSearchService.getPrisonerDetails.mockResolvedValue({
-    assignedLivingUnit: {
-      agencyId: 'MDI',
-      description: '1-2-015',
-    },
+    prisonId: 'MDI',
+    cellLocation: '1-2-015',
     alerts: [
       { alertType: 'T', alertCode: 'TCPA' },
       { alertType: 'X', alertCode: 'XCU' },
