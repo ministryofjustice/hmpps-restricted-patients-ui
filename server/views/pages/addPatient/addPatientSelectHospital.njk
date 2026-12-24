@@ -42,10 +42,10 @@
     </div>
     <div class="horizontal-information__item horizontal-information__item--quarter">
       <h3 class="govuk-heading-s govuk-!-margin-bottom-1">Relevant alerts</h3>
-      {% if prisoner.formattedAlerts | length or prisoner.categoryCode %}
+      {% if prisoner.formattedAlerts | length or prisoner.category %}
         <div data-qa="prisoner-relevant-alerts">
           {{ alertFlags(prisoner.formattedAlerts) }}
-          {{ categoryFlag('', prisoner.categoryCode, false) }}
+          {{ categoryFlag('', prisoner.category, false) }}
         </div>
       {% else %}
         <p class="govuk-!-margin-bottom-0" data-qa="no-alerts">No relevant alerts</p>

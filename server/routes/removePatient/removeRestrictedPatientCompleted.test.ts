@@ -24,10 +24,8 @@ describe('GET /patient-removed', () => {
     })
 
     prisonerSearchService.getPrisonerDetails.mockResolvedValue({
-      assignedLivingUnit: {
-        agencyId: 'MDI',
-        description: '1-2-015',
-      },
+      prisonId: 'MDI',
+      cellLocation: '1-2-015',
       alerts: [
         { alertType: 'T', alertCode: 'TCPA' },
         { alertType: 'X', alertCode: 'XCU' },
@@ -73,10 +71,8 @@ describe('GET /patient-removed - no session item (user jumped to page)', () => {
     app = appWithAllRoutes({ production: false, services: { prisonerSearchService } })
 
     prisonerSearchService.getPrisonerDetails.mockResolvedValue({
-      assignedLivingUnit: {
-        agencyId: 'MDI',
-        description: '1-2-015',
-      },
+      prisonId: 'MDI',
+      cellLocation: '1-2-015',
       alerts: [
         { alertType: 'T', alertCode: 'TCPA' },
         { alertType: 'X', alertCode: 'XCU' },

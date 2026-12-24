@@ -47,22 +47,8 @@ const stubGetAgencyDetails = ({ id, response = {} }: { id: string; response: obj
     },
   })
 
-const stubGetPrisonerDetails = ({ prisonerNumber, response = {} }: { prisonerNumber: string; response: object }) =>
-  stubFor({
-    request: {
-      method: 'GET',
-      url: `/prisonApi/api/offenders/${prisonerNumber}`,
-    },
-    response: {
-      status: 200,
-      headers: { 'Content-Type': 'application/json;charset=UTF-8' },
-      jsonBody: response,
-    },
-  })
-
 export default {
   stubPing,
   stubGetAgenciesByType,
   stubGetAgencyDetails,
-  stubGetPrisonerDetails,
 }

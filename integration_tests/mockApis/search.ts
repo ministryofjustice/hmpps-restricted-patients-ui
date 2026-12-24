@@ -75,8 +75,23 @@ const stubRestrictedPatientSearch = ({ results = defaultSearchResponse } = defau
     },
   })
 
+const stubGetPrisonerDetails = ({ prisonerNumber, response = {} }: { prisonerNumber: string; response: object }) =>
+  stubFor({
+    request: {
+      method: 'POST',
+      urlPathPattern: '/search/prisoner-search/prisoner-numbers',
+      bodyPatterns: [{ equalToJson: { prisonerNumbers: [prisonerNumber] } }],
+    },
+    response: {
+      status: 200,
+      headers: { 'Content-Type': 'application/json;charset=UTF-8' },
+      jsonBody: [response],
+    },
+  })
+
 export default {
   stubPing,
   stubSearch,
   stubRestrictedPatientSearch,
+  stubGetPrisonerDetails,
 }

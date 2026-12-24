@@ -34,7 +34,7 @@ const movePrisonerService = new MovePrisonerService(
   {} as RestrictedPatientApiClient,
 ) as jest.Mocked<MovePrisonerService>
 const removeRestrictedPatientService = new RemoveRestrictedPatientService(
-  {} as PrisonApiClient,
+  {} as PrisonerSearchClient,
   {} as RestrictedPatientApiClient,
 ) as jest.Mocked<RemoveRestrictedPatientService>
 

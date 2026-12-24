@@ -54,46 +54,4 @@ describe('prisonApiClient', () => {
       expect(nock.isDone()).toBe(true)
     })
   })
-
-  describe('getPrisonerDetails', () => {
-    it('should return only the necessary prisoner details', async () => {
-      const result = {
-        offenderNo: 'A1234AA',
-        firstName: 'JOHN',
-        lastName: 'SMITH',
-        assignedLivingUnit: { description: '1-2-015' },
-        categoryCode: 'C',
-        alerts: [
-          { alertType: 'T', alertCode: 'TCPA' },
-          { alertType: 'X', alertCode: 'XCU' },
-        ],
-        imprisonmentStatus: 'UNKNOWN',
-        dateOfBirth: '2005-01-01',
-      }
-      fakePrisonApi.get('/api/offenders/A1234AA').matchHeader('authorization', `Bearer ${token}`).reply(200, result)
-
-      const response = await client.getPrisonerDetails('A1234AA', asUser(token))
-
-      expect(response).toMatchObject({
-        offenderNo: 'A1234AA',
-        firstName: 'JOHN',
-        lastName: 'SMITH',
-        assignedLivingUnit: {
-          description: '1-2-015',
-        },
-        categoryCode: 'C',
-        alerts: [
-          {
-            alertType: 'T',
-            alertCode: 'TCPA',
-          },
-          {
-            alertType: 'X',
-            alertCode: 'XCU',
-          },
-        ],
-      })
-      expect(nock.isDone()).toBe(true)
-    })
-  })
 })

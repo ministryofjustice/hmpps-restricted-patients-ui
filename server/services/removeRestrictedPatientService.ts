@@ -1,11 +1,9 @@
-import { asUser } from '@ministryofjustice/hmpps-rest-client'
-
-import PrisonApiClient from '../data/prisonApiClient'
+import PrisonerSearchClient from '../data/prisonerSearchClient'
 import RestrictedPatientApiClient from '../data/restrictedPatientApiClient'
 import { convertToTitleCase } from '../utils/utils'
 
 import { RestrictedPatientDto } from '../@types/restricted-patients/restrictedPatientsApiTypes'
-import { PrisonerResult } from '../@types/prison-api/prisonApiTypes'
+import { PrisonerDetails } from '../@types/prisoner-search/prisonerSearchTypes'
 import { PrisonUser } from '../interfaces/hmppsUser'
 
 export interface RestrictedPatientDetails {
@@ -17,7 +15,7 @@ export interface RestrictedPatientDetails {
 
 export default class RemoveRestrictedPatientService {
   constructor(
-    private readonly prisonApiClient: PrisonApiClient,
+    private readonly prisonerSearchClient: PrisonerSearchClient,
     private readonly restrictedPatientApiClient: RestrictedPatientApiClient,
   ) {}
 
@@ -26,9 +24,9 @@ export default class RemoveRestrictedPatientService {
   }
 
   async getRestrictedPatient(prisonerNumber: string, user: PrisonUser): Promise<RestrictedPatientDetails> {
-    const [patientDetails, prisonerDetails]: [RestrictedPatientDto, PrisonerResult] = await Promise.all([
+    const [patientDetails, prisonerDetails]: [RestrictedPatientDto, PrisonerDetails] = await Promise.all([
       this.restrictedPatientApiClient.getPatient(prisonerNumber, user.token),
-      this.prisonApiClient.getPrisonerDetails(prisonerNumber, asUser(user.token)),
+      this.prisonerSearchClient.getPrisonerDetails(prisonerNumber, user.username),
     ])
 
     return {

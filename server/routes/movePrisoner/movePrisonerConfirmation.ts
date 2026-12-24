@@ -23,7 +23,7 @@ export default class MovePrisonerConfirmationRoutes {
       this.prisonerSearchService.getPrisonerDetails(prisonerNumber, user),
     ])
 
-    const currentAgencyId = prisoner.assignedLivingUnit?.agencyId
+    const currentAgencyId = prisoner.prisonId
 
     return res.render('pages/movePrisoner/movePrisonerConfirmation', {
       prisoner,

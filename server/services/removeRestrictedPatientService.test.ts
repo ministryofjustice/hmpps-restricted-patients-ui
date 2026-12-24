@@ -1,16 +1,16 @@
 import { AuthenticationClient } from '@ministryofjustice/hmpps-auth-clients'
 import RemoveRestrictedPatientService, { RestrictedPatientDetails } from './removeRestrictedPatientService'
 import RestrictedPatientApiClient from '../data/restrictedPatientApiClient'
-import PrisonApiClient from '../data/prisonApiClient'
+import PrisonerSearchClient from '../data/prisonerSearchClient'
 import { RestrictedPatientDto } from '../@types/restricted-patients/restrictedPatientsApiTypes'
 
-import { PrisonerResult } from '../@types/prison-api/prisonApiTypes'
+import { PrisonerDetails } from '../@types/prisoner-search/prisonerSearchTypes'
 import { PrisonUser } from '../interfaces/hmppsUser'
 
 jest.mock('../data/restrictedPatientApiClient')
-jest.mock('../data/prisonApiClient')
+jest.mock('../data/prisonerSearchClient')
 
-const prisonApiClient = new PrisonApiClient({} as AuthenticationClient) as jest.Mocked<PrisonApiClient>
+const prisonerSearchClient = new PrisonerSearchClient({} as AuthenticationClient) as jest.Mocked<PrisonerSearchClient>
 const restrictedPatientApiClient = new RestrictedPatientApiClient(
   {} as AuthenticationClient,
 ) as jest.Mocked<RestrictedPatientApiClient>
@@ -24,7 +24,7 @@ describe('removeRestrictedPatientService', () => {
   let service: RemoveRestrictedPatientService
 
   beforeEach(() => {
-    service = new RemoveRestrictedPatientService(prisonApiClient, restrictedPatientApiClient)
+    service = new RemoveRestrictedPatientService(prisonerSearchClient, restrictedPatientApiClient)
   })
 
   afterEach(() => {
@@ -44,10 +44,10 @@ describe('removeRestrictedPatientService', () => {
 
   describe('getRestrictedPatient', () => {
     it('makes the correct calls and returns the correctly formatted data', async () => {
-      prisonApiClient.getPrisonerDetails.mockResolvedValue({
+      prisonerSearchClient.getPrisonerDetails.mockResolvedValue({
         lastName: 'SMITH',
         firstName: 'JOHN',
-      } as PrisonerResult)
+      } as PrisonerDetails)
 
       restrictedPatientApiClient.getPatient.mockResolvedValue({
         hospitalLocation: { description: 'Sheffield Hospital' },
@@ -55,10 +55,7 @@ describe('removeRestrictedPatientService', () => {
 
       const response = await service.getRestrictedPatient('A1234AA', user)
 
-      expect(prisonApiClient.getPrisonerDetails).toHaveBeenCalledWith('A1234AA', {
-        tokenType: 'USER_TOKEN',
-        user: { token: 'token-1' },
-      })
+      expect(prisonerSearchClient.getPrisonerDetails).toHaveBeenCalledWith('A1234AA', user.username)
       expect(restrictedPatientApiClient.getPatient).toHaveBeenCalledWith('A1234AA', user.token)
       expect(response).toStrictEqual({
         displayName: 'Smith, John',

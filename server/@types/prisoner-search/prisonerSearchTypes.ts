@@ -18,6 +18,18 @@ export type PrisonerSearchResult = Pick<
   | 'conditionalReleaseDate'
 >
 
+export type PrisonerDetails = Pick<
+  components['schemas']['Prisoner'],
+  | 'prisonerNumber'
+  | 'firstName'
+  | 'lastName'
+  | 'prisonId'
+  | 'cellLocation'
+  | 'locationDescription'
+  | 'category'
+  | 'alerts'
+>
+
 export type RestrictedPatientSearchResult = Pick<
   components['schemas']['Prisoner'],
   | 'prisonerNumber'

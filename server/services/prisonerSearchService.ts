@@ -13,8 +13,7 @@ import PrisonApiClient from '../data/prisonApiClient'
 import { convertToTitleCase } from '../utils/utils'
 import type { SearchStatus } from '../routes/searchPatients/restrictedPatientSearchFilter'
 
-import { PrisonerResult } from '../@types/prison-api/prisonApiTypes'
-import { PrisonerSearchResult } from '../@types/prisoner-search/prisonerSearchTypes'
+import { PrisonerDetails, PrisonerSearchResult } from '../@types/prisoner-search/prisonerSearchTypes'
 import { PrisonUser } from '../interfaces/hmppsUser'
 
 export interface PrisonerSearchSummary extends PrisonerSearchResult {
@@ -24,11 +23,10 @@ export interface PrisonerSearchSummary extends PrisonerSearchResult {
   actionLink?: string
 }
 
-export interface PrisonerResultSummary extends PrisonerResult {
+export interface PrisonerResultSummary extends PrisonerDetails {
   displayName: string
   formattedAlerts: AlertFlagLabel[]
   friendlyName: string
-  prisonerNumber?: string
 }
 
 // Anything with a number is considered not to be a name, so therefore an identifier (prison no, PNC no etc.)
@@ -54,10 +52,10 @@ export default class PrisonerSearchService {
     private readonly prisonerSearchClient: PrisonerSearchClient,
   ) {}
 
-  private static enhancePrisoner(prisoner: PrisonerSearchResult | PrisonerResult) {
+  private static enhancePrisoner(prisoner: PrisonerSearchResult | PrisonerDetails) {
     return {
       displayName: convertToTitleCase(`${prisoner.lastName}, ${prisoner.firstName}`),
-      formattedAlerts: getAlertFlagLabelsForAlerts(prisoner.alerts as PrisonApiAlert[]),
+      formattedAlerts: getAlertFlagLabelsForAlerts((prisoner.alerts ?? []) as PrisonApiAlert[]),
     }
   }
 
@@ -88,13 +86,12 @@ export default class PrisonerSearchService {
   }
 
   async getPrisonerDetails(prisonerNumber: string, user: PrisonUser): Promise<PrisonerResultSummary> {
-    const prisoner = await this.prisonApiClient.getPrisonerDetails(prisonerNumber, asSystem(user.username))
+    const prisoner = await this.prisonerSearchClient.getPrisonerDetails(prisonerNumber, user.username)
 
     return {
       ...prisoner,
       ...PrisonerSearchService.enhancePrisoner(prisoner),
       friendlyName: convertToTitleCase(`${prisoner.firstName} ${prisoner.lastName}`),
-      prisonerNumber: prisoner.offenderNo,
     }
   }
 }

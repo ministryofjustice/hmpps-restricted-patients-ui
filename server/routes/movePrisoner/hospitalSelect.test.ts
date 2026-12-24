@@ -34,11 +34,12 @@ beforeEach(() => {
     } as Agency,
   ])
   prisonerSearchService.getPrisonerDetails.mockResolvedValue({
-    assignedLivingUnit: { description: '1-2-015' },
+    cellLocation: '1-2-015',
     alerts: [
       { alertType: 'T', alertCode: 'TCPA' },
       { alertType: 'X', alertCode: 'XCU' },
     ],
+    category: 'A',
     displayName: 'Smith, John',
     formattedAlerts: [
       {
@@ -69,6 +70,7 @@ describe('GET /move-to-hospital', () => {
         expect(res.text).toContain('Smith, John')
         expect(res.text).toContain('1-2-015')
         expect(res.text).toContain('Controlled unlock')
+        expect(res.text).toContain('CAT A')
       })
   })
 
