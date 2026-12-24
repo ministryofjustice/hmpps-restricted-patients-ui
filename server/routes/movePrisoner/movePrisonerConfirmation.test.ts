@@ -4,9 +4,10 @@ import { appWithAllRoutes, mockJwtDecode } from '../testutils/appSetup'
 import PrisonerSearchService, { PrisonerResultSummary } from '../../services/prisonerSearchService'
 import MovePrisonerService from '../../services/movePrisonerService'
 import AgencySearchService from '../../services/agencySearchService'
-import { Agency } from '../../@types/prison-api/prisonApiTypes'
+import { Agency } from '../../@types/prison-register/prisonRegisterApiTypes'
 import PrisonerSearchClient from '../../data/prisonerSearchClient'
 import PrisonApiClient from '../../data/prisonApiClient'
+import PrisonRegisterApiClient from '../../data/prisonRegisterApiClient'
 import RestrictedPatientApiClient from '../../data/restrictedPatientApiClient'
 
 jest.mock('../../services/prisonerSearchService')
@@ -20,7 +21,7 @@ const prisonerSearchService = new PrisonerSearchService(
 const movePrisonerService = new MovePrisonerService(
   {} as RestrictedPatientApiClient,
 ) as jest.Mocked<MovePrisonerService>
-const agencySearchService = new AgencySearchService({} as PrisonApiClient) as jest.Mocked<AgencySearchService>
+const agencySearchService = new AgencySearchService({} as PrisonRegisterApiClient) as jest.Mocked<AgencySearchService>
 
 let app: Express
 

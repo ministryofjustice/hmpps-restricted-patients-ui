@@ -9,6 +9,7 @@ import MigratePrisonerService from '../services/migratePrisonerService'
 import MovePrisonerService from '../services/movePrisonerService'
 import RemoveRestrictedPatientService from '../services/removeRestrictedPatientService'
 import PrisonApiClient from '../data/prisonApiClient'
+import PrisonRegisterApiClient from '../data/prisonRegisterApiClient'
 import PrisonerSearchClient from '../data/prisonerSearchClient'
 import RestrictedPatientApiClient from '../data/restrictedPatientApiClient'
 
@@ -24,7 +25,7 @@ const prisonerSearchService = new PrisonerSearchService(
   {} as PrisonerSearchClient,
 ) as jest.Mocked<PrisonerSearchService>
 const restrictedPatientSearchService = new RestrictedPatientSearchService(
-  {} as PrisonApiClient,
+  {} as PrisonRegisterApiClient,
   {} as PrisonerSearchClient,
 ) as jest.Mocked<RestrictedPatientSearchService>
 const migratePrisonerService = new MigratePrisonerService(

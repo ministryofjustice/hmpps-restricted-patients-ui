@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test'
 import prisonApi from '../mockApis/prisonApi'
+import prisonRegisterApi from '../mockApis/prisonRegisterApi'
 import restrictedPatientApi from '../mockApis/restrictedPatientApi'
 import manageUsersApi from '../mockApis/manageUsersApi'
 import search from '../mockApis/search'
@@ -9,7 +10,15 @@ import tokenVerification from '../mockApis/tokenVerification'
 import { resetStubs } from '../testUtils'
 
 // NB: add new mock apis here:
-const mockApis = [hmppsAuth, tokenVerification, prisonApi, restrictedPatientApi, manageUsersApi, search]
+const mockApis = [
+  hmppsAuth,
+  tokenVerification,
+  prisonApi,
+  prisonRegisterApi,
+  restrictedPatientApi,
+  manageUsersApi,
+  search,
+]
 
 test.describe('Health', () => {
   test.afterEach(async () => {
@@ -36,6 +45,7 @@ test.describe('Health', () => {
         prisonerSearch: { status: 'UP' },
         tokenVerification: { status: 'UP' },
         prisonApi: { status: 'UP' },
+        prisonRegisterApi: { status: 'UP' },
         restrictedPatientApi: { status: 'UP' },
       })
     })

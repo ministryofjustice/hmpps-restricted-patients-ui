@@ -3,7 +3,7 @@ import manageUsersApi from '../mockApis/manageUsersApi'
 import frontendComponents from '../mockApis/frontendComponents'
 import { login } from '../testUtils'
 import search from '../mockApis/search'
-import prisonApi from '../mockApis/prisonApi'
+import prisonRegisterApi from '../mockApis/prisonRegisterApi'
 import HomePage from '../pages/homePage'
 import restrictedPatientApi from '../mockApis/restrictedPatientApi'
 import MovePrisonerSearchPage from '../pages/movePrisoner/movePrisonerSearchPage'
@@ -19,39 +19,37 @@ test.describe('Move prisoner', () => {
     await frontendComponents.stubFrontendComponents()
     await login(page, { roles: ['ROLE_TRANSFER_RESTRICTED_PATIENT'] })
     await search.stubSearch()
-    // @ts-expect-error not bothered since stubbing in a test
-    await prisonApi.stubGetAgenciesByType({
+    await prisonRegisterApi.stubGetAgenciesByType({
       type: 'HOSPITAL',
       response: [
         {
           agencyId: 'SHEFF',
           description: 'Sheffield Hospital',
           longDescription: 'Sheffield Teaching Hospital',
-          agencyType: 'HOSP',
+          agencyType: 'HOSPITAL',
           active: true,
         },
       ],
     })
-    // @ts-expect-error not bothered since stubbing in a test
-    await prisonApi.stubGetAgenciesByType({
-      type: 'HSHOSP',
+    await prisonRegisterApi.stubGetAgenciesByType({
+      type: 'SECURE_HOSPITAL',
       response: [
         {
           agencyId: 'ROTH',
           description: 'Rotherham Hospital',
           longDescription: 'Rotherham General Hospital',
-          agencyType: 'HSHOSP',
+          agencyType: 'SECURE_HOSPITAL',
           active: true,
         },
       ],
     })
-    await prisonApi.stubGetAgencyDetails({
+    await prisonRegisterApi.stubGetAgency({
       id: 'SHEFF',
       response: {
         agencyId: 'SHEFF',
         description: 'Sheffield Hospital',
         longDescription: 'Sheffield Teaching Hospital',
-        agencyType: 'HOSP',
+        agencyType: 'HOSPITAL',
         active: true,
       },
     })

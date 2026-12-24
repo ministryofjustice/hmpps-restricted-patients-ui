@@ -7,7 +7,7 @@ import logger from '../../../logger'
 import RestrictedPatientSearchService, {
   RestrictedPatientSearchSummary,
 } from '../../services/restrictedPatientSearchService'
-import { Agency } from '../../@types/prison-api/prisonApiTypes'
+import { Agency } from '../../@types/prison-register/prisonRegisterApiTypes'
 
 type PageData = {
   error?: FormError

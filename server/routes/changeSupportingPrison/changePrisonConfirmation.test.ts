@@ -4,9 +4,10 @@ import { appWithAllRoutes, mockJwtDecode } from '../testutils/appSetup'
 import PrisonerSearchService, { PrisonerResultSummary } from '../../services/prisonerSearchService'
 import AgencySearchService from '../../services/agencySearchService'
 import MovePrisonerService from '../../services/movePrisonerService'
-import { Agency } from '../../@types/prison-api/prisonApiTypes'
+import { Agency } from '../../@types/prison-register/prisonRegisterApiTypes'
 import PrisonerSearchClient from '../../data/prisonerSearchClient'
 import PrisonApiClient from '../../data/prisonApiClient'
+import PrisonRegisterApiClient from '../../data/prisonRegisterApiClient'
 import RestrictedPatientApiClient from '../../data/restrictedPatientApiClient'
 
 jest.mock('../../services/prisonerSearchService')
@@ -17,7 +18,7 @@ const prisonerSearchService = new PrisonerSearchService(
   {} as PrisonApiClient,
   {} as PrisonerSearchClient,
 ) as jest.Mocked<PrisonerSearchService>
-const agencySearchService = new AgencySearchService({} as PrisonApiClient) as jest.Mocked<AgencySearchService>
+const agencySearchService = new AgencySearchService({} as PrisonRegisterApiClient) as jest.Mocked<AgencySearchService>
 const movePrisonerService = new MovePrisonerService(
   {} as RestrictedPatientApiClient,
 ) as jest.Mocked<MovePrisonerService>
@@ -34,7 +35,7 @@ beforeEach(() => {
   agencySearchService.getAgency.mockResolvedValue({
     agencyId: 'MDI',
     description: 'Moorland',
-    agencyType: 'INST',
+    agencyType: 'PRISON',
     active: true,
   } as Agency)
   prisonerSearchService.getPrisonerDetails.mockResolvedValue({
